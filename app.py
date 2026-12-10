@@ -1,8 +1,11 @@
 
 import os
-import secrets
 from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
+from dotenv import load_dotenv
+
+# Carrega as variáveis do arquivo .env no ambiente local.
+load_dotenv()
 
 from database import (
     consultar_tarefas,
@@ -15,7 +18,16 @@ from database import (
 )
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex(32)
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise RuntimeError(
+        "A variável SECRET_KEY não foi configurada. "
+        "Crie um arquivo .env com base no .env.example ou configure "
+        "SECRET_KEY nas variáveis de ambiente do servidor."
+    )
+
+app.secret_key = SECRET_KEY
 
 # Dados de acesso do ADMIN
 ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "")
