@@ -1,4 +1,6 @@
 
+import os
+import secrets
 from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
 
@@ -13,11 +15,11 @@ from database import (
 )
 
 app = Flask(__name__)
-app.secret_key = "nicolashenrique"
+app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 
 # Dados de acesso do ADMIN
-ADMIN_EMAIL = "nicolas@gmail.com"
-ADMIN_SENHA = "1234"
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "")
+ADMIN_SENHA = os.getenv("ADMIN_SENHA", "")
 
 CATEGORIAS = [
     "Escola",
@@ -92,7 +94,7 @@ def login():
     email = request.form.get("email", "").strip()
     senha = request.form.get("senha", "")
 
-    if email == ADMIN_EMAIL and senha == ADMIN_SENHA:
+    if ADMIN_EMAIL and ADMIN_SENHA and email == ADMIN_EMAIL and senha == ADMIN_SENHA:
 
         session["login"] = True
 
@@ -327,4 +329,4 @@ def editar(idtarefa):
 # EXECUTAR A APLICAÇÃO
 if __name__ == "__main__":
 
-    app.run(debug=True, port=5000)
+    app.run(debug=False, host="0.0.0.0", port=int(os.getenv("PORT", 5000)))
