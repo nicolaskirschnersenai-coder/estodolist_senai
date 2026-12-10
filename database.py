@@ -1,13 +1,16 @@
+import os
 import mysql.connector
 from mysql.connector import Error
 
 def conectar():
     try:
         conexao = mysql.connector.connect(
-        host="localhost",     # Endereço
-        user="root",          # Usuário
-         password="senai",     # Senha
-        database="estodolist" # Database criado
+        host=os.getenv("MYSQL_HOST", "localhost"),
+        user=os.getenv("MYSQL_USER", "root"),
+        password=os.getenv("MYSQL_PASSWORD", ""),
+        database=os.getenv("MYSQL_DATABASE", "estodolist"),
+        port=int(os.getenv("MYSQL_PORT", "3306")),
+        connection_timeout=10
         )
         cursor =  conexao.cursor(dictionary=True) # Devolve no formato Dict
         # Retorna duas informações: Conexão e cursor
