@@ -1,0 +1,16 @@
+
+{% with mensagens = get_flashed_messages() %}
+    {% if mensagens %}
+        <div class="max-w-5xl mx-auto px-4 pt-4 space-y-2">
+
+            {% for mensagem in mensagens %}
+
+            <div class="bg-indigo-100 text-indigo-700 px-4 py-3 rounded-lg text-sm">
+                {{ mensagem }}
+            </div>
+
+            {% endfor %}
+
+        </div>
+    {% endif %}
+{% endwith %}

@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EsToDoList{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-sm border-b border-slate-200">
+
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+
+            <a href="/" class="text-xl font-bold text-indigo-600">
+                EsToDoList
+            </a>
+
+            {% if session.get("login") %}
+
+            <a href="/logout"
+                class="px-4 py-2 rounded-lg text-sm font-semibold text-red-600 hover:bg-red-50 transition">
+                Sair da conta
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- MENSAGENS TEMPORÁRIAS -->
+    {% include "_mensagens.html" %}
+
+
+    <!-- CONTEÚDO DAS PÁGINAS -->
+    {% block content %}
+    {% endblock %}
+
+</body>
+
+</html>
