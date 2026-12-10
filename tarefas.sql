@@ -1,8 +1,6 @@
--- Aumentar o limite de caracteres do nome da tarefa
-ALTER TABLE tarefa
-MODIFY COLUMN nomeTarefa VARCHAR(150) NOT NULL;
+-- Dados de exemplo compatíveis com as restrições definidas em script.sql.
+-- Não altera a estrutura nem os limites das colunas.
 
--- Inserir as 10 tarefas
 INSERT INTO tarefa (
     nomeTarefa,
     descricao,
@@ -12,86 +10,15 @@ INSERT INTO tarefa (
     status
 )
 VALUES
-(
-    'Trabalho de História',
-    'Capítulo 4 e resumo de 2 páginas',
-    'Escola',
-    '2026-12-10',
-    'ALTA',
-    'Pendente'
-),
-(
-    'Estudar para a prova de Matemática',
-    'Revisar funções, equações e resolver exercícios',
-    'Escola',
-    '2026-11-20',
-    'ALTA',
-    'Pendente'
-),
-(
-    'Entregar projeto no GitHub',
-    'Finalizar o código, organizar os arquivos e publicar o projeto',
-    'Programação',
-    '2026-11-18',
-    'ALTA',
-    'Pendente'
-),
-(
-    'Atividade de Banco de Dados',
-    'Criar comandos SQL de INSERT, UPDATE, DELETE e SELECT',
-    'Curso Técnico',
-    '2026-11-19',
-    'ALTA',
-    'Pendente'
-),
-(
-    'Estudar Python',
-    'Revisar listas, tuplas, conjuntos e dicionários',
-    'Programação',
-    '2026-11-25',
-    'MÉDIA',
-    'Pendente'
-),
-(
-    'Finalizar trabalho de Marketing',
-    'Pesquisar uma empresa e identificar mercado, segmento e nicho',
-    'Escola',
-    '2026-11-27',
-    'MÉDIA',
-    'Pendente'
-),
-(
-    'Praticar HTML e CSS',
-    'Desenvolver uma página web responsiva',
-    'Programação',
-    '2026-12-02',
-    'MÉDIA',
-    'Pendente'
-),
-(
-    'Organizar materiais escolares',
-    'Separar cadernos, atividades e conteúdos das aulas',
-    'Pessoal',
-    '2026-11-21',
-    'BAIXA',
-    'Pendente'
-),
-(
-    'Revisar conteúdo de SQL',
-    'Estudar SELECT, WHERE, JOIN e normalização',
-    'Curso Técnico',
-    '2026-11-23',
-    'ALTA',
-    'Pendente'
-),
-(
-    'Finalizar atividade de Excel',
-    'Resolver exercícios utilizando SOMA, MÉDIA e SE',
-    'Escola',
-    '2026-11-30',
-    'MÉDIA',
-    'Pendente'
-);
+('Trabalho de Historia', 'Capitulo 4 e resumo de 2 paginas', 'Escola', '2026-12-10', 'ALTA', 'Pendente'),
+('Prova de Matematica', 'Revisar funcoes e resolver exercicios', 'Escola', '2026-12-12', 'ALTA', 'Pendente'),
+('Projeto no GitHub', 'Finalizar e publicar o projeto', 'Projetos', '2026-12-13', 'ALTA', 'Pendente'),
+('Atividade de Banco de Dados', 'Praticar comandos SQL', 'Escola', '2026-12-14', 'ALTA', 'Pendente'),
+('Estudar Python', 'Revisar listas, tuplas e dicionarios', 'Projetos', '2026-12-15', 'MEDIA', 'Pendente'),
+('Trabalho de Marketing', 'Pesquisar uma empresa e seu mercado', 'Trabalho', '2026-12-16', 'MEDIA', 'Pendente'),
+('Praticar HTML e CSS', 'Criar uma pagina responsiva', 'Projetos', '2026-12-17', 'MEDIA', 'Pendente'),
+('Organizar materiais', 'Separar cadernos e atividades', 'Pessoal', '2026-12-18', 'BAIXA', 'Pendente'),
+('Revisar conteudo de SQL', 'Estudar SELECT, WHERE e JOIN', 'Escola', '2026-12-19', 'ALTA', 'Pendente'),
+('Atividade de Excel', 'Resolver exercicios de formulas', 'Trabalho', '2026-12-20', 'MEDIA', 'Pendente');
 
--- Consultar todas as tarefas cadastradas
 SELECT * FROM tarefa;
